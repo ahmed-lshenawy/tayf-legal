@@ -1,0 +1,222 @@
+/* Tayf · طيف — legal pages.
+   One stylesheet, three documents. Arabic is the primary direction; the English
+   half of each page flips to LTR on its own section, so a single file serves
+   both without a second template. */
+
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #17141f;
+  --ink-soft: #55505f;
+  --ink-faint: #7d7789;
+  --rule: rgba(23, 20, 31, 0.1);
+  --gold: #a9740f;
+  --gold-soft: rgba(231, 178, 76, 0.14);
+  --violet: #5b52f0;
+  --shadow: 0 12px 34px rgba(23, 20, 31, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0a13;
+    --panel: #16131f;
+    --ink: #f4f1ea;
+    --ink-soft: #b6b0c2;
+    --ink-faint: #8b8499;
+    --rule: rgba(255, 255, 255, 0.1);
+    --gold: #e7b24c;
+    --gold-soft: rgba(240, 197, 114, 0.1);
+    --violet: #a68fff;
+    --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 20px 96px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Cairo", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  direction: rtl;
+}
+
+.wrap { max-width: 780px; margin: 0 auto; }
+
+/* ---- masthead ---- */
+
+header.mast {
+  padding: 56px 0 28px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.brand .mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(150deg, #f7dda0, #e7b24c 55%, #b8802a);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: #1c1305;
+  flex: none;
+}
+
+.brand .name { font-weight: 800; font-size: 19px; letter-spacing: 0.2px; }
+.brand .tag { display: block; font-weight: 500; font-size: 12.5px; color: var(--ink-faint); line-height: 1.5; }
+
+h1 { font-size: 30px; line-height: 1.4; margin: 0 0 10px; font-weight: 800; }
+
+.stamp {
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+.stamp b { color: var(--ink-soft); font-weight: 600; }
+
+/* ---- body ---- */
+
+h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 44px 0 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  line-height: 1.5;
+}
+
+h2:first-of-type { border-top: 0; padding-top: 0; }
+
+h3 { font-size: 16px; font-weight: 700; margin: 26px 0 8px; }
+
+p { margin: 0 0 14px; color: var(--ink-soft); }
+
+strong { color: var(--ink); font-weight: 700; }
+
+ul { margin: 0 0 16px; padding-inline-start: 22px; color: var(--ink-soft); }
+li { margin-bottom: 8px; }
+
+a { color: var(--violet); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--gold); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--gold-soft);
+  padding: 1px 6px;
+  border-radius: 5px;
+  direction: ltr;
+  display: inline-block;
+}
+
+/* ---- panels ---- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin: 0 0 18px;
+  box-shadow: var(--shadow);
+}
+
+.panel h3:first-child, .panel h2:first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+
+.note {
+  border-inline-start: 3px solid var(--gold);
+  background: var(--gold-soft);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 18px;
+  margin: 0 0 18px;
+}
+body[dir="ltr"] .note, .en .note { border-radius: 12px 0 0 12px; }
+.note p:last-child { margin-bottom: 0; }
+
+/* ---- table ---- */
+
+.scroll { overflow-x: auto; margin: 0 0 20px; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 460px;
+  font-size: 14.5px;
+}
+
+th, td {
+  text-align: start;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+
+th { color: var(--ink); font-weight: 700; background: var(--gold-soft); }
+tr:last-child td { border-bottom: 0; }
+
+/* ---- links out ---- */
+
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 26px 0 0; }
+
+.card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 20px 22px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+}
+
+.card:hover { border-color: var(--gold); }
+.card b { display: block; font-size: 16.5px; margin-bottom: 5px; color: var(--ink); }
+.card span { font-size: 13.5px; color: var(--ink-faint); line-height: 1.65; }
+
+/* ---- the English half ---- */
+
+section.en {
+  direction: ltr;
+  text-align: left;
+  margin-top: 64px;
+  padding-top: 34px;
+  border-top: 3px solid var(--rule);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+section.en h2 { font-size: 19px; }
+
+/* ---- foot ---- */
+
+footer {
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-size: 13.5px;
+  color: var(--ink-faint);
+}
+
+footer a { color: var(--ink-faint); }
+
+@media (max-width: 560px) {
+  body { font-size: 15.5px; padding-bottom: 64px; }
+  h1 { font-size: 25px; }
+  header.mast { padding-top: 40px; }
+  .panel { padding: 18px 18px; border-radius: 15px; }
+}
